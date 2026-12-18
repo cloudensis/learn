@@ -73,4 +73,4 @@ npm test
 npm run build
 ```
 
-Release を公開すると本番に、Actions の Preview を手動で実行するとブランチ名で Preview にデプロイされます。リポジトリの Secrets に `CLOUDFLARE_API_TOKEN` と `CLOUDFLARE_ACCOUNT_ID` を設定してください。
+main にマージすると本番に、Actions の Preview を手動で実行するとブランチ名で Preview にデプロイされます。リポジトリの Secrets に `CLOUDFLARE_API_TOKEN` と `CLOUDFLARE_ACCOUNT_ID` を設定してください。
