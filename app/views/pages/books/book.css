@@ -1,0 +1,40 @@
+@scope (.book-page) {
+  :scope {
+    max-width: 64rem;
+    margin-inline: auto;
+    padding: 3rem 1rem;
+  }
+  :scope > :not(:last-child) {
+    margin-block-end: 3rem;
+  }
+  .intro > :not(:last-child) {
+    margin-block-end: 1rem;
+  }
+  h1 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 2rem;
+  }
+  .note {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+  .list > :not(:last-child) {
+    margin-block-end: 0.5rem;
+  }
+  .list + .note {
+    margin-top: 1rem;
+  }
+  .list a {
+    text-decoration: underline;
+  }
+  .nav {
+    border-top: 1px solid var(--border-color-default);
+    padding-top: 1.5rem;
+  }
+  @media (width >= 64rem) {
+    :scope {
+      padding-inline: 2rem;
+    }
+  }
+}

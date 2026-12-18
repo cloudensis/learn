@@ -41,17 +41,36 @@
 | URL  | `/articles/<slug>` | `/books/<slug>`、章は `/books/<slug>/<chapter>` |
 
 book は対象読者とゴールを1冊ごとに定める。冒頭で対象を明示し、その読者に必要な深さで書く。
-各 book の設計は、その book のフォルダの README（例：`src/routes/books/first-steps/README.md`）に書く。
+各 book の設計は、その book のフォルダの README（例：`app/views/pages/books/first-steps/README.md`）に書く。
 
-## 開発
+## application
 
-| コマンド            | 内容               |
-| ------------------- | ------------------ |
-| `npm run dev`       | 開発サーバーを起動 |
-| `npm run build`     | ビルドと SSG       |
-| `npm test`          | テスト             |
-| `npm run lint`      | lint               |
-| `npm run format`    | 整形               |
-| `npm run typecheck` | 型チェック         |
+```
+app/
+├── index.ts          # all routes and middlewares
+├── handlers/
+├── lib/
+├── client/           # browser scripts
+└── views/
+    ├── layout.tsx
+    ├── global.css    # design tokens, element styles and @imports of all CSS
+    ├── components/
+    └── pages/
+        ├── articles/<slug>/{meta.ts,page.tsx}
+        └── books/<slug>/{meta.ts,page.tsx,<chapter>/{meta.ts,page.tsx}}
+```
 
-Release を公開すると本番に、Actions の Preview を手動で実行するとブランチ名で Preview にデプロイされます。
+記事・本・章は、フォルダに `meta.ts` と `page.tsx` を置くと一覧とルートに追加される。
+
+## development
+
+```sh
+npm install
+npm run dev
+npm run check
+npm run fix
+npm test
+npm run build
+```
+
+Release を公開すると本番に、Actions の Preview を手動で実行するとブランチ名で Preview にデプロイされます。リポジトリの Secrets に `CLOUDFLARE_API_TOKEN` と `CLOUDFLARE_ACCOUNT_ID` を設定してください。

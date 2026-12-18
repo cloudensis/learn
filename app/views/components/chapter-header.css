@@ -1,0 +1,36 @@
+@scope (.chapter-header) {
+  :scope > :not(:last-child) {
+    margin-block-end: 1rem;
+  }
+  .book {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+  .book a:hover {
+    text-decoration: underline;
+  }
+  h1 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 2rem;
+  }
+  dl {
+    border: 1px solid var(--border-color-default);
+    border-radius: 0.25rem;
+    background-color: oklch(98.5% 0 0);
+    padding: 1rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+  dl > :not(:last-child) {
+    margin-block-end: 0.5rem;
+  }
+  dl > div {
+    display: flex;
+    gap: 0.75rem;
+  }
+  dt {
+    flex-shrink: 0;
+    font-weight: 500;
+  }
+}

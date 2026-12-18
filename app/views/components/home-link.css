@@ -1,0 +1,10 @@
+@scope (.home-link) {
+  :scope {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    text-align: center;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+}

@@ -1,0 +1,23 @@
+@scope (.home-page) {
+  :scope {
+    max-width: 64rem;
+    margin-inline: auto;
+    padding: 3rem 1rem;
+  }
+  :scope > :not(:last-child) {
+    margin-block-end: 4rem;
+  }
+  .intro > :not(:last-child) {
+    margin-block-end: 1rem;
+  }
+  h1 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 2rem;
+  }
+  @media (width >= 64rem) {
+    :scope {
+      padding-inline: 2rem;
+    }
+  }
+}
