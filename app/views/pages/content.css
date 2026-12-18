@@ -1,0 +1,44 @@
+/* 記事と本の章のページ */
+@scope (.content-page) {
+  :scope {
+    max-width: 64rem;
+    margin-inline: auto;
+    padding: 1.25rem;
+  }
+  :scope > :not(:last-child) {
+    margin-block-end: 2rem;
+  }
+  .note {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+  .nav {
+    border-top: 1px solid var(--border-color-default);
+    padding-top: 1.5rem;
+  }
+  .steps {
+    overflow-x: auto;
+  }
+  .steps table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    text-align: left;
+  }
+  .steps tr {
+    border-bottom: 1px solid var(--border-color-default);
+  }
+  .steps :is(th, td) {
+    padding-block: 0.5rem;
+  }
+  .steps :is(th, td):first-child {
+    padding-right: 1rem;
+  }
+  .steps th {
+    font-weight: 500;
+  }
+  .steps td:first-child {
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,37 @@
+@scope (.chapter-nav) {
+  :scope {
+    border-top: 1px solid var(--border-color-default);
+    padding-top: 1.5rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+  :scope > :not(:last-child) {
+    margin-block-end: 1rem;
+  }
+  .pager {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .previous,
+  .next {
+    display: block;
+    border: 1px solid var(--border-color-default);
+    border-radius: 0.25rem;
+    padding: 0.75rem;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  .toc {
+    text-align: center;
+  }
+  @media (width >= 40rem) {
+    .pager {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .next {
+      grid-column-start: 2;
+      text-align: right;
+    }
+  }
+}
