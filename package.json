@@ -26,6 +26,9 @@
     "vite-ssr-components": "^0.9.0"
   },
   "overrides": {
+    "@cloudensis/design-system": {
+      "hono": "$hono"
+    },
     "vite": "npm:@voidzero-dev/vite-plus-core@^8.4.2000"
   }
 }
