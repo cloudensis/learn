@@ -1,7 +1,7 @@
-import { CodeBlock } from "@cloudensis/design-system/components/code-block";
-import type { CodeLanguage } from "@cloudensis/design-system/lib/highlight";
 import { type Child, cloneElement, isValidElement, useId } from "hono/jsx";
+import type { CodeLanguage } from "../../lib/highlight.ts";
 import { type Preference, preferenceLabel, preferences } from "../../lib/preference.ts";
+import { CodeBlock } from "./code-block.tsx";
 
 type PromptBlockProps = {
   /** 省略すると markdown としてハイライトする。 */
@@ -61,7 +61,7 @@ function replacePlaceholders(node: Child): Child {
 }
 
 /**
- * AIに送るプロンプトを示すコードブロック。design-system の CodeBlock で表示し、
+ * AIに送るプロンプトを示すコードブロック。CodeBlock で表示し、
  * コピーボタンで全文をコピーできる。
  * `{{os}}` のような差し込みを含むと、上に切り替えを表示し、選んだ値を
  * localStorage に保存してページ内のすべてのプロンプトへ反映する
