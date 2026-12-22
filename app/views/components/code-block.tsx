@@ -1,45 +1,27 @@
 import { CheckIcon } from "@cloudensis/design-system/icons/check";
 import { CopyIcon } from "@cloudensis/design-system/icons/copy";
-import type { JSX } from "hono/jsx";
-import { type CodeLanguage, highlight } from "../../lib/highlight.ts";
+import type { Child, JSX } from "hono/jsx";
 
 type CodeBlockProps = Omit<JSX.IntrinsicElements["pre"], "children"> & {
   class?: string;
-  /** 省略するとハイライトしない。 */
-  lang?: CodeLanguage;
-  children: string;
+  children: Child;
 };
 
-/** コピーボタン付きのコードブロック。 */
-export function CodeBlock({ lang, class: className, children, ...props }: CodeBlockProps) {
-  /* テンプレートリテラルの前後の空行を落とす。 */
-  const code = children.replace(/^[\r\n]+/, "").trimEnd();
+/** テンプレートリテラルの前後の空行を落とす。 */
+export const trimCode = (code: string) => code.replace(/^[\r\n]+/, "").trimEnd();
 
+/** コピーボタン付きのコードブロック。 */
+export function CodeBlock({ class: className, children, ...props }: CodeBlockProps) {
   return (
     <pre
       class={className ? `not-prose code-block ${className}` : "not-prose code-block"}
       {...props}
     >
       {/* tabindex はキーボードでスクロールするため。 */}
-      <code tabindex={0}>{renderCode(code, lang)}</code>
+      <code tabindex={0}>{typeof children === "string" ? trimCode(children) : children}</code>
       <CopyButton />
     </pre>
   );
-}
-
-function renderCode(code: string, lang?: CodeLanguage) {
-  const lines = lang && highlight(code, lang);
-  if (!lines) return code;
-
-  /* 要素で囲むとコピー時に改行が失われるため。 */
-  return lines.map((line, index) => (
-    <>
-      {index > 0 && "\n"}
-      {line.map((token) => (
-        <span style={token.style}>{token.content}</span>
-      ))}
-    </>
-  ));
 }
 
 /*

@@ -100,7 +100,7 @@ export function Page() {
             を開き、いちばん上の行の先頭に新しい行を1つ作って、次の1行を書いて保存してください。
             コピーして貼り付けてかまいません。
           </p>
-          <PromptBlock lang="js">{"hello();"}</PromptBlock>
+          <PromptBlock>{"hello();"}</PromptBlock>
           <p>
             これは「hello という名前の動きを実行して」という命令です。 ところが、ゲームのどこにも
             hello という動きは作られていません。
