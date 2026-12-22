@@ -3,6 +3,8 @@ import { type Preference, preferenceLabel, preferences } from "../../lib/prefere
 import { CodeBlock, trimCode } from "./code-block.tsx";
 
 type PromptBlockProps = {
+  /** 中身がコードのとき、色を付ける。 */
+  highlight?: boolean;
   /** AIに送る文。`{{key}}` は preferences の値に置き換わる。 */
   children: string;
 };
@@ -16,7 +18,7 @@ const placeholderPattern = /\{\{(\w+)\}\}/;
  * localStorage に保存してページ内のすべてのプロンプトへ反映する
  * （反映は app/client/preferences.ts が行う）。
  */
-export function PromptBlock({ children }: PromptBlockProps) {
+export function PromptBlock({ highlight, children }: PromptBlockProps) {
   const id = useId();
 
   const used: Preference[] = [];
@@ -60,7 +62,9 @@ export function PromptBlock({ children }: PromptBlockProps) {
           ))}
         </div>
       ))}
-      <CodeBlock class="code">{parts}</CodeBlock>
+      <CodeBlock highlight={highlight} class="code">
+        {parts}
+      </CodeBlock>
     </div>
   );
 }

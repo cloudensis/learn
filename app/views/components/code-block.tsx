@@ -4,6 +4,8 @@ import type { Child, JSX } from "hono/jsx";
 
 type CodeBlockProps = Omit<JSX.IntrinsicElements["pre"], "children"> & {
   class?: string;
+  /** フォントで色を付ける。日本語の文章には使わない。 */
+  highlight?: boolean;
   children: Child;
 };
 
@@ -11,14 +13,16 @@ type CodeBlockProps = Omit<JSX.IntrinsicElements["pre"], "children"> & {
 export const trimCode = (code: string) => code.replace(/^[\r\n]+/, "").trimEnd();
 
 /** コピーボタン付きのコードブロック。 */
-export function CodeBlock({ class: className, children, ...props }: CodeBlockProps) {
+export function CodeBlock({ highlight, class: className, children, ...props }: CodeBlockProps) {
   return (
     <pre
       class={className ? `not-prose code-block ${className}` : "not-prose code-block"}
       {...props}
     >
       {/* tabindex はキーボードでスクロールするため。 */}
-      <code tabindex={0}>{typeof children === "string" ? trimCode(children) : children}</code>
+      <code tabindex={0} data-highlight={highlight}>
+        {typeof children === "string" ? trimCode(children) : children}
+      </code>
       <CopyButton />
     </pre>
   );
