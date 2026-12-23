@@ -73,4 +73,4 @@ npm test
 npm run build
 ```
 
-main にマージすると本番に、Pull Request を開く・更新すると `pr-<number>.preview.learn.cloudensis.com` に Preview がデプロイされ、閉じる・マージすると Preview は削除されます。リポジトリの Secrets に `CLOUDFLARE_API_TOKEN` と `CLOUDFLARE_ACCOUNT_ID` を設定してください。
+main にマージすると本番に、Pull Request を開く・更新すると `pr-<number>.preview.learn.cloudensis.com` に Preview がデプロイされ、閉じる・マージすると Preview は削除されます。Dependabot の自動マージでは push のワークフローが動かないため、毎日 09:43 (JST) にも実行し、未デプロイのコミットがあるときだけデプロイします。リポジトリの Secrets に `CLOUDFLARE_API_TOKEN` と `CLOUDFLARE_ACCOUNT_ID` を設定してください。
