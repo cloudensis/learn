@@ -167,7 +167,7 @@ export function Page() {
             作った <code>hello.html</code> に、次の1行だけを書いて保存してください。
             コードを書く練習ではないので、コピーして貼り付けてかまいません。
           </p>
-          <PromptBlock lang="html">{"<h1>はじめてのページ</h1>"}</PromptBlock>
+          <PromptBlock highlight>{"<h1>はじめてのページ</h1>"}</PromptBlock>
           <p>
             保存したら、<code>editor-practice</code> フォルダにある <code>hello.html</code>{" "}
             をダブルクリックして、ブラウザで開いてください。

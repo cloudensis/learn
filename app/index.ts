@@ -14,7 +14,7 @@ import { books } from "./views/pages/books/registry.ts";
 
 const app = new Hono<AppEnv>();
 
-// CodeBlock のコピーボタンとハイライトがインラインの onclick・style を使うため、CSP は付けない
+// CodeBlock のコピーボタンがインラインの onclick を使うため、CSP は付けない
 app.use(secureHeaders());
 app.use(csrf());
 app.use(async (c, next) => {

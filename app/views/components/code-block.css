@@ -1,3 +1,10 @@
+/* 文字の並びから色を付けるフォント。824KB あるが、使うページでだけ読み込まれる。 */
+@font-face {
+  font-family: "Geist Mono Highlight";
+  src: url("../../assets/geist-mono-highlight/GeistMonoHighlight.woff2") format("woff2");
+  font-display: swap;
+}
+
 @scope (.code-block) {
   :scope {
     position: relative;
@@ -13,6 +20,14 @@
     overflow-x: auto;
     border-radius: var(--radius-sm);
     padding: 1rem 3rem 1rem 1rem;
+  }
+  /* 文章では普通の単語にも色が付くため、コードにだけ使う。 */
+  code[data-highlight] {
+    font-family: "Geist Mono Highlight", var(--font-mono);
+    font-kerning: none;
+    font-palette: dark;
+    /* 1 は Vercel テーマ。dark の色はどれも背景とのコントラスト比が 4.5 以上。 */
+    font-variation-settings: "THME" 1;
   }
   .copy-button {
     position: absolute;

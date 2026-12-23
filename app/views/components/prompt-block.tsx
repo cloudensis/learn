@@ -1,64 +1,15 @@
-import { type Child, cloneElement, isValidElement, useId } from "hono/jsx";
-import type { CodeLanguage } from "../../lib/highlight.ts";
+import { useId } from "hono/jsx";
 import { type Preference, preferenceLabel, preferences } from "../../lib/preference.ts";
-import { CodeBlock } from "./code-block.tsx";
+import { CodeBlock, trimCode } from "./code-block.tsx";
 
 type PromptBlockProps = {
-  /** 省略すると markdown としてハイライトする。 */
-  lang?: CodeLanguage;
+  /** 中身がコードのとき、色を付ける。 */
+  highlight?: boolean;
   /** AIに送る文。`{{key}}` は preferences の値に置き換わる。 */
   children: string;
 };
 
-/* ハイライトでトークンが分かれても差し込み位置を見失わないよう、私用領域の文字で囲む。 */
-const OPEN = "";
-const CLOSE = "";
-const placeholderPattern = /\{\{(\w+)\}\}/g;
-const codeClass = "code";
-
-/**
- * CodeBlock が描画した要素のうち、目印で囲まれた部分を差し込み位置に置き換える。
- * 目印はハイライトで別々のトークンに分かれることがあるため、文書順にたどりながら
- * 開始から終了までの文字列を集める。
- */
-function replacePlaceholders(node: Child): Child {
-  let pendingKey: string | undefined;
-
-  const visit = (child: Child): Child => {
-    if (typeof child === "string") {
-      const parts: Child[] = [];
-      for (const part of child.split(/([])/)) {
-        if (part === OPEN) {
-          pendingKey = "";
-        } else if (part === CLOSE) {
-          const preference = preferences[pendingKey ?? ""];
-          if (preference) {
-            parts.push(
-              <span data-preference-value={preference.key}>
-                {preferenceLabel(preference, preference.defaultValue)}
-              </span>,
-            );
-          }
-          pendingKey = undefined;
-        } else if (pendingKey !== undefined) {
-          pendingKey += part;
-        } else if (part) {
-          parts.push(part);
-        }
-      }
-      return parts.length === 1 ? parts[0] : parts;
-    }
-    if (Array.isArray(child)) {
-      return child.map(visit);
-    }
-    if (isValidElement(child) && "children" in child.props) {
-      return cloneElement(child, {}, visit(child.props.children as Child));
-    }
-    return child;
-  };
-
-  return visit(node);
-}
+const placeholderPattern = /\{\{(\w+)\}\}/;
 
 /**
  * AIに送るプロンプトを示すコードブロック。CodeBlock で表示し、
@@ -67,20 +18,24 @@ function replacePlaceholders(node: Child): Child {
  * localStorage に保存してページ内のすべてのプロンプトへ反映する
  * （反映は app/client/preferences.ts が行う）。
  */
-export function PromptBlock({ lang = "markdown", children }: PromptBlockProps) {
+export function PromptBlock({ highlight, children }: PromptBlockProps) {
   const id = useId();
 
   const used: Preference[] = [];
-  const code = children.replace(placeholderPattern, (match, key: string) => {
-    const preference = preferences[key];
-    if (!preference) {
-      return match;
-    }
-    if (!used.includes(preference)) {
-      used.push(preference);
-    }
-    return `${OPEN}${key}${CLOSE}`;
-  });
+  /* 区切りに一致したキーが奇数番目に入る。 */
+  const parts = trimCode(children)
+    .split(placeholderPattern)
+    .map((part, index) => {
+      if (index % 2 === 0) return part;
+      const preference = preferences[part];
+      if (!preference) return `{{${part}}}`;
+      if (!used.includes(preference)) used.push(preference);
+      return (
+        <span data-preference-value={preference.key}>
+          {preferenceLabel(preference, preference.defaultValue)}
+        </span>
+      );
+    });
 
   return (
     <div class="prompt-block">
@@ -107,13 +62,9 @@ export function PromptBlock({ lang = "markdown", children }: PromptBlockProps) {
           ))}
         </div>
       ))}
-      {used.length > 0 ? (
-        replacePlaceholders(CodeBlock({ lang, class: codeClass, children: code }))
-      ) : (
-        <CodeBlock lang={lang} class={codeClass}>
-          {code}
-        </CodeBlock>
-      )}
+      <CodeBlock highlight={highlight} class="code">
+        {parts}
+      </CodeBlock>
     </div>
   );
 }
