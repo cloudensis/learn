@@ -41,23 +41,27 @@
 | URL  | `/articles/<slug>` | `/books/<slug>`、章は `/books/<slug>/<chapter>` |
 
 book は対象読者とゴールを1冊ごとに定める。冒頭で対象を明示し、その読者に必要な深さで書く。
-各 book の設計は、その book のフォルダの README（例：`app/views/pages/books/first-steps/README.md`）に書く。
+各 book の設計は、その book のフォルダの README（例：`app/http/views/pages/books/first-steps/README.md`）に書く。
 
 ## application
 
 ```
 app/
-├── index.ts          # all routes and middlewares
-├── handlers/
-├── lib/
-├── client/           # browser scripts
-└── views/
-    ├── layout.tsx
-    ├── global.css    # design tokens, element styles and @imports of all CSS
-    ├── components/
-    └── pages/
-        ├── articles/<slug>/{meta.ts,page.tsx}
-        └── books/<slug>/{meta.ts,page.tsx,<chapter>/{meta.ts,page.tsx}}
+├── index.ts              # Worker entry point
+├── http/
+│   ├── app.ts            # all routes and middlewares
+│   ├── factory.ts        # Env type and handler / middleware factories
+│   ├── handlers/         # one endpoint per file; pages go in page/
+│   ├── middleware/
+│   └── views/
+│       ├── layout.tsx
+│       ├── global.css    # design tokens, element styles and @imports of all CSS
+│       ├── components/
+│       └── pages/
+│           ├── articles/<slug>/{meta.ts,page.tsx}
+│           └── books/<slug>/{meta.ts,page.tsx,<chapter>/{meta.ts,page.tsx}}
+├── client/               # browser scripts
+└── lib/
 ```
 
 記事・本・章は、フォルダに `meta.ts` と `page.tsx` を置くと一覧とルートに追加される。

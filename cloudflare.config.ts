@@ -5,20 +5,19 @@ export default defineConfig({
   worker: {
     name: "learn",
     entrypoint,
-    compatibilityDate: "2026-12-08",
+    compatibilityDate: "2026-12-10",
     assets: {
       htmlHandling: "drop-trailing-slash",
     },
     domains: [
       "learn.cloudensis.com",
-      // Serves Previews on pr-<number>.preview.learn.cloudensis.com.
+      // Preview は pr-<number>.preview.learn.cloudensis.com で公開する。
       { hostname: "preview.learn.cloudensis.com", production: false, previews: true },
     ],
     workersDev: false,
-    // Disables Version URLs, which also turns off workers.dev Preview URLs.
     previewUrls: false,
     env: {
-      // Limits requests per client IP. The period can only be 10 or 60 seconds.
+      // namespace は、同じアカウントのほかの Worker と重複させない。period は 10 か 60 のみ。
       RATE_LIMITER: bindings.rateLimit({
         namespace: "1006",
         simple: { limit: 60, period: 60 },
